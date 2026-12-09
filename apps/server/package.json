@@ -8,7 +8,8 @@
     "migrate": "bvdo-vendure migrate",
     "migrate:create": "tsc && bvdo-vendure generate",
     "schema:check": "tsc && bvdo-vendure check",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "predeploy": "bvdo-vendure migrate && bvdo-vendure init"
   },
   "dependencies": {
     "@bvdo/vendure-core": "0.1.0"

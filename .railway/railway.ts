@@ -2,7 +2,8 @@ import { bucket, defineRailway, github, postgres, preserve, project, service } f
 
 /**
  * Infrastructuur van één shop: Postgres + Bucket + Vendure (API + dashboard) + storefront.
- * Pas REPO en de domeinen aan per site; `railway config plan` / `apply` (zie docs/DEPLOY-RAILWAY.md).
+ * autopilot (`provision <naam> --type vendure`) zet REPO op de shop-repo, past dit toe en maakt daarna
+ * de domeinen en de geheimen aan. Handmatig: REPO aanpassen, `railway link`, `railway config apply`.
  * Geheimen staan niet hier: preserve() houdt de waarde die in Railway is gezet.
  */
 const REPO = 'Bureauvdo/vendure-railway';
@@ -15,11 +16,12 @@ export default defineRailway(() => {
     const server = service('vendure', {
         source: github(REPO, { branch: 'main', checkSuites: true }),
         build: { buildCommand: 'npm ci && npm run build -w server' },
-        preDeploy: 'npm run migrate -w server',
+        preDeploy: 'npm run predeploy -w server', // migraties + eerste inrichting (idempotent)
         start: 'npm run start -w server',
         healthcheck: '/health',
         env: {
             NODE_ENV: 'production',
+            PORT: '3000', // de Railway-domeinen wijzen naar 3000
             DATABASE_URL: db.env.DATABASE_URL,
             S3_BUCKET: '${{Bucket.BUCKET}}',
             S3_ENDPOINT: '${{Bucket.ENDPOINT}}',
@@ -43,9 +45,10 @@ export default defineRailway(() => {
     const storefront = service('storefront', {
         source: github(REPO, { branch: 'main', checkSuites: true }),
         build: { buildCommand: 'npm ci && npm run build -w storefront' },
-        start: 'npm run start -w storefront -- --port $PORT',
+        start: 'npm run start -w storefront',
         env: {
             NODE_ENV: 'production',
+            PORT: '3000',
             VENDURE_SHOP_API_URL: 'http://${{vendure.RAILWAY_PRIVATE_DOMAIN}}:${{vendure.PORT}}/shop-api',
             NEXT_PUBLIC_SITE_URL: 'https://${{storefront.RAILWAY_PUBLIC_DOMAIN}}',
             VENDURE_CHANNEL_TOKEN: '__default_channel__',

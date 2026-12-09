@@ -1,6 +1,18 @@
 # Nieuwe shop
 
-Tijd: ± 45 minuten tot een draaiende testshop op Railway.
+**Automatisch (aanbevolen):** skill `nieuw-vendure-shop` of autopilot:
+
+```bash
+pnpm --dir ~/WebstormProjects/autopilot autopilot provision <klant> --type vendure            # plan
+pnpm --dir ~/WebstormProjects/autopilot autopilot provision <klant> --type vendure --apply --yes
+```
+
+Dat doet stap 1, 3, 4, 5 en 7 hieronder: privé-repo uit deze template, Railway-project (Postgres,
+Bucket, vendure, storefront) met staging, domeinen, geheimen (superadmin-wachtwoord in de Railway-variabelen
+van autopilot) en registratie in fleet. De eerste inrichting (NL, EUR, btw) draait bij elke deploy mee
+(`npm run predeploy -w server`, idempotent). Daarna alleen nog stap 2 (lokaal) en 6 (betalingen, mail).
+
+**Handmatig:** ± 45 minuten tot een draaiende testshop op Railway.
 
 1. **Repo:** maak `Bureauvdo/<klant>` aan als kopie van deze template
    (`gh repo create Bureauvdo/<klant> --private --template Bureauvdo/vendure-railway`).
@@ -25,7 +37,7 @@ Tijd: ± 45 minuten tot een draaiende testshop op Railway.
    railway variables -s storefront --set "REVALIDATION_SECRET=$(openssl rand -hex 32)"
    ```
    Bewaar het superadmin-wachtwoord in de wachtwoordkluis.
-5. **Eerste inrichting** op Railway: `railway run -s vendure npx -w server bvdo-vendure init`.
+5. **Eerste inrichting:** gaat vanzelf bij de eerste deploy (`predeploy` = migraties + `bvdo-vendure init`).
 6. **Betalingen:** [PAYMENTS.md](PAYMENTS.md). **Mail:** SMTP-variabelen op `vendure`.
 7. **fleet:** voeg de shop toe aan `sites.json` in `Bureauvdo/fleet` met `"type": "vendure"`
    en `templateBase` = `gh api repos/Bureauvdo/vendure-railway/commits/main -q .sha`.
