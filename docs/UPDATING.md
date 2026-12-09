@@ -4,13 +4,13 @@ Drie soorten updates, elk met één plek waar je het doet.
 
 ## 1. Vendure (en Stripe/Mollie-plugin, mail, assets, dashboard)
 
-Alles zit in **`@bureauvdo/vendure-core`** (repo `Bureauvdo/vendure-core`).
+Alles zit in **`@bvdo/vendure-core`** (repo `Bureauvdo/vendure-core`).
 
 1. In vendure-core: Dependabot opent een PR met de nieuwe `@vendure/*`-versies (gegroepeerd).
    CI daar start een test-shop tegen Postgres. Groen → mergen.
 2. Release: `npm version minor` (of `patch`) en `git push --follow-tags`. De workflow
    publiceert naar npm.
-3. De shops krijgen maandag een Dependabot-PR `@bureauvdo/vendure-core x → y`.
+3. De shops krijgen maandag een Dependabot-PR `@bvdo/vendure-core x → y`.
    - **Groen** (geen schema-wijziging): mergt vanzelf, Railway deployt.
    - **Rood op "Schema gelijk aan de migraties"**: deze Vendure-versie wijzigt het
      databaseschema. Sluit de Dependabot-PR's en rol uit met fleet (hieronder).
@@ -20,7 +20,7 @@ Postgres in `DATABASE_URL` waar je databases mag aanmaken):
 
 ```bash
 ./fleet run --type vendure -m "chore(deps): Vendure 3.9 + migratie" -- '
-  npm i -w server --save-exact @bureauvdo/vendure-core@0.3.0 &&
+  npm i -w server --save-exact @bvdo/vendure-core@0.3.0 &&
   npm run build -w server &&
   npx -w server bvdo-vendure generate vendure-3-9
 '

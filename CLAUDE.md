@@ -6,7 +6,7 @@ Railway. Stripe en Mollie zitten ingebouwd. Lees dit helemaal voordat je iets wi
 ## Het model: Vendure zit in één package
 
 ```
-@bureauvdo/vendure-core   (repo Bureauvdo/vendure-core, publiek op npm)
+@bvdo/vendure-core   (repo Bureauvdo/vendure-core, publiek op npm)
   └── alle @vendure/*-versies, Stripe- en Mollie-plugin, assets (Bucket), mail, dashboard,
       database, CORS, en de CLI bvdo-vendure (migrate / init / check / generate)
 
@@ -15,7 +15,7 @@ Bureauvdo/vendure-railway  (deze template)  →  één repo per klant
   apps/storefront  Next.js-shop (officiële Vendure-starter + NL + Stripe/Mollie-checkout)
 ```
 
-**Een Vendure-update is één versie-bump van `@bureauvdo/vendure-core`.** Daarom:
+**Een Vendure-update is één versie-bump van `@bvdo/vendure-core`.** Daarom:
 
 1. **Nooit `@vendure/*` in `apps/server/package.json` zetten.** Ze komen via de core mee
    (npm hoist ze). Een eigen versie ernaast = twee Vendures = rare fouten.

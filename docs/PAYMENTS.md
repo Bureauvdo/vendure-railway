@@ -1,6 +1,6 @@
 # Betalingen: Stripe en Mollie
 
-Beide plugins zitten altijd in de server (`@bureauvdo/vendure-core`). Welke de klant gebruikt,
+Beide plugins zitten altijd in de server (`@bvdo/vendure-core`). Welke de klant gebruikt,
 stel je in het **dashboard** in: Instellingen → Betaalmethoden → Nieuw.
 
 De storefront kiest de flow op de **code** van de betaalmethode:

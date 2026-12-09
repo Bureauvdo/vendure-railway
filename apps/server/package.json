@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@bureauvdo/vendure-core": "0.1.0"
+    "@bvdo/vendure-core": "0.1.0"
   },
   "devDependencies": {
     "concurrently": "10.1.0",

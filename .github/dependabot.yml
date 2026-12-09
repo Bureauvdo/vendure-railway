@@ -1,5 +1,5 @@
 # Dependabot voor een Vendure-shop.
-# Vendure zelf zit in één pakket, @bureauvdo/vendure-core: een Vendure-update is dus één PR.
+# Vendure zelf zit in één pakket, @bvdo/vendure-core: een Vendure-update is dus één PR.
 # Groen (geen schema-wijziging) → automerge. Rood op "Schema gelijk aan de migraties" →
 # de update heeft een migratie nodig: rol hem uit met het fleet-recept in docs/UPDATING.md.
 version: 2
@@ -25,7 +25,7 @@ updates:
         update-types: ['version-update:semver-major']
     groups:
       vendure-core:
-        patterns: ['@bureauvdo/vendure-core']
+        patterns: ['@bvdo/vendure-core']
       nextjs:
         patterns: ['next', '@next/*', 'eslint-config-next']
       react:
