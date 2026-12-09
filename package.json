@@ -1,0 +1,21 @@
+{
+  "name": "vendure-railway",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,storefront -c blue,magenta \"npm run dev -w server\" \"npm run dev -w storefront\"",
+    "build": "npm run build -w server && npm run build -w storefront",
+    "migrate": "npm run migrate -w server",
+    "schema:check": "npm run schema:check -w server",
+    "typecheck": "npm run typecheck -w server && npm run check-types -w storefront"
+  },
+  "devDependencies": {
+    "concurrently": "10.1.0",
+    "railway": "3.20.3"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "OrderStatus": {
+    "AddingItems": "Producten toevoegen",
+    "ArrangingPayment": "Betaling regelen",
+    "PaymentAuthorized": "Betaling geautoriseerd",
+    "PaymentSettled": "Betaling afgerond",
+    "PartiallyShipped": "Deels verzonden",
+    "Shipped": "Verzonden",
+    "PartiallyDelivered": "Deels bezorgd",
+    "Delivered": "Bezorgd",
+    "Cancelled": "Geannuleerd"
+  },
+  "OrderConfirmation": {
+    "pageTitle": "Bestelbevestiging",
+    "orderConfirmed": "Bestelling bevestigd!",
+    "thankYou": "Bedankt voor je bestelling. Je bestelnummer is",
+    "emailConfirmation": "We sturen je een e-mail met je bestelgegevens en track-and-traceinformatie.",
+    "orderSummary": "Besteloverzicht",
+    "qty": "Aantal: {quantity}",
+    "total": "Totaal",
+    "shippingAddress": "Verzendadres",
+    "continueShopping": "Verder winkelen",
+    "viewOrders": "Bekijk bestellingen",
+    "paymentProcessing": "Je betaling wordt verwerkt",
+    "paymentProcessingHint": "Een moment geduld, we wachten op de bevestiging van je betaling voor bestelling",
+    "paymentNotReceived": "We hebben je betaling nog niet ontvangen",
+    "paymentNotReceivedHint": "Is de betaling afgebroken? Probeer het opnieuw. Bestelling",
+    "backToCheckout": "Terug naar afrekenen"
+  }
+}

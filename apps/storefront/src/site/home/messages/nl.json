@@ -1,0 +1,29 @@
+{
+  "Hero": {
+    "title": "Ontdek kwaliteit",
+    "titleHighlight": "Producten",
+    "subtitle": "Premium producten, uitstekende prijzen. Gratis verzending bij bestellingen boven $50.",
+    "shopNow": "Nu winkelen",
+    "viewCollections": "Bekijk collecties"
+  },
+  "Home": {
+    "pageTitle": "Alles in één webshop",
+    "description": "Ontdek hoogwaardige producten tegen scherpe prijzen. Shop nu de beste aanbiedingen in elektronica, mode, woonartikelen en meer.",
+    "ogDescription": "Ontdek hoogwaardige producten tegen scherpe prijzen. Shop nu de beste aanbiedingen.",
+    "whyShopWithUs": "Waarom bij ons winkelen",
+    "features": {
+      "highQuality": {
+        "title": "Hoge kwaliteit",
+        "description": "Premium producten, zorgvuldig voor je geselecteerd"
+      },
+      "bestPrices": {
+        "title": "Beste prijzen",
+        "description": "Scherpe prijzen op al onze producten"
+      },
+      "fastDelivery": {
+        "title": "Snelle levering",
+        "description": "Snelle en betrouwbare verzending wereldwijd"
+      }
+    }
+  }
+}

@@ -1,0 +1,212 @@
+# Herbruikbare CI voor elke Vendure-shop (en de template zelf).
+# Sites roepen hem aan vanuit een dunne .github/workflows/ci.yml:
+#   uses: Bureauvdo/vendure-railway/.github/workflows/vendure-ci.yml@ci-v1
+# Een wijziging hier geldt voor alle shops zodra branch ci-v1 hem bevat; geen PR per site.
+#
+# - build-and-smoke: build, migraties, schema-check, NL-inrichting, server opstarten,
+#   Shop API + Stripe/Mollie-mutaties controleren en de storefront bouwen tegen die server.
+# - dependabot-merge / fleet-merge: mergen pas als die job groen is (zelfde regels als payload-ci).
+name: vendure-ci
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        type: string
+        default: '22'
+      automerge:
+        description: Dependabot- en fleet-PR's mergen bij groen (uit bij het testen van een nieuwe versie)
+        type: boolean
+        default: true
+      caller-workflow:
+        description: Bestandsnaam van de aanroepende workflow, voor de CI-run op main na een merge
+        type: string
+        default: ci.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-smoke:
+    name: build-and-smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/ci
+      SUPERADMIN_USERNAME: superadmin
+      SUPERADMIN_PASSWORD: ci-only-superadmin
+      COOKIE_SECRET: ci-only-cookie-secret
+      VENDURE_ENCRYPTION_KEY: ci-only-not-a-real-key-000000000000
+      PUBLIC_URL: http://localhost:3000
+      VENDURE_SHOP_API_URL: http://localhost:3000/shop-api
+      NEXT_PUBLIC_SITE_URL: http://localhost:3001
+      REVALIDATION_SECRET: ci-only
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+
+      - name: Dependencies installeren
+        run: npm ci
+
+      - name: Bekende kwetsbaarheden (informatief)
+        run: |
+          {
+            echo '### npm audit (productie-dependencies)'
+            echo '```'
+            npm audit --omit=dev --audit-level=high 2>&1 | tail -n 60 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Server + dashboard bouwen
+        run: npm run build -w server
+
+      - name: Migraties draaien
+        run: npm run migrate -w server
+
+      - name: Schema gelijk aan de migraties
+        run: npx -w server bvdo-vendure check
+
+      - name: Shop inrichten (NL)
+        run: npx -w server bvdo-vendure init
+
+      - name: Server starten en controleren
+        run: |
+          npm run start -w server > /tmp/server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf localhost:3000/health >/dev/null && break; sleep 2; done
+          curl -sf localhost:3000/health || { cat /tmp/server.log; exit 1; }
+          q() { curl -sf localhost:3000/shop-api -H 'content-type: application/json' -d "{\"query\":\"$1\"}"; }
+          q '{ activeChannel { currencyCode } }' | grep -q EUR || { echo "::error::Kanaal staat niet op EUR"; exit 1; }
+          # Stripe en Mollie moeten in het schema zitten (plugins geladen):
+          q '{ __type(name: \"Mutation\") { fields { name } } }' > /tmp/mutations.json
+          grep -q createStripePaymentIntent /tmp/mutations.json || { echo "::error::Stripe-plugin niet geladen"; exit 1; }
+          grep -q createMolliePaymentIntent /tmp/mutations.json || { echo "::error::Mollie-plugin niet geladen"; exit 1; }
+          curl -sf -o /dev/null localhost:3000/dashboard/ || { echo "::error::Dashboard niet bereikbaar"; exit 1; }
+
+      - name: Storefront-types actueel
+        run: |
+          npm run -w storefront generate:types
+          git diff --quiet -- apps/storefront/src/graphql-env.d.ts || {
+            echo "::error::graphql-env.d.ts is verouderd. Draai npm run -w storefront generate:types (server aan) en commit."
+            exit 1
+          }
+
+      - name: Storefront bouwen (tegen de draaiende server)
+        run: npm run build -w storefront
+
+      - name: Serverlog bij falen
+        if: failure()
+        run: cat /tmp/server.log || true
+
+  dependabot-merge:
+    name: dependabot-merge
+    needs: build-and-smoke
+    if: inputs.automerge && github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Metadata van de update
+        id: meta
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Mergen (security-updates, patches en minors)
+        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        # "Base branch was modified": een andere PR is net gemerged. Dependabot laten rebasen
+        # → nieuwe CI-run → deze job probeert het opnieuw.
+        # Merges met GITHUB_TOKEN starten geen push-run op main (GitHub-regel); daarom
+        # CI op main hier expliciet starten, anders zegt "CI main" in fleet status niets.
+        run: |
+          if gh pr merge "$PR_URL" --squash --delete-branch; then
+            gh workflow run "${{ inputs.caller-workflow }}" --ref main -R "${{ github.repository }}"
+          else
+            gh pr comment "$PR_URL" --body "@dependabot rebase"
+          fi
+
+      - name: Major-update laten staan voor review
+        if: steps.meta.outputs.update-type == 'version-update:semver-major'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          DEPS: ${{ steps.meta.outputs.dependency-names }}
+        run: |
+          gh pr comment "$PR_URL" --body "Tests zijn groen, maar dit is een **major**-update ($DEPS). Die wordt niet automatisch gemerged: kijk de release notes na en merge handmatig."
+
+  fleet-merge:
+    name: fleet-merge
+    needs: build-and-smoke
+    # Alleen branches uit deze repo (geen fork) en alleen fleet/ — fleet-review/ wacht op een mens.
+    if: >-
+      inputs.automerge && github.event_name == 'pull_request' && startsWith(github.head_ref, 'fleet/')
+      && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Mergen (fleet-PR met groene CI)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        # Een push met GITHUB_TOKEN start geen nieuwe CI-run, dus `gh pr update-branch` als
+        # herkansing bleef hangen zonder checks. Mislukt de merge (conflict), dan blijft de PR
+        # open en zichtbaar in `fleet status`. Na een merge: CI op main expliciet starten.
+        run: |
+          gh pr merge "$PR_URL" --squash --delete-branch
+          gh workflow run "${{ inputs.caller-workflow }}" --ref main
+
+  dependabot-alarm:
+    name: dependabot-alarm
+    needs: build-and-smoke
+    if: failure() && github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Melding op de PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh pr comment "$PR_URL" --body "⚠️ **Deze Dependabot-update breekt de build of de smoke tests** en wordt daarom niet automatisch gemerged. Is het een security-update, dan is de kwetsbaarheid op deze site dus nog niet gepatcht.
+
+          Bekijk de fout: $RUN_URL
+
+          Oplossen kan handmatig, of via de Dependabot-alert in het Security-tabblad met **Assign to Agent**, als je dat abonnement hebt."

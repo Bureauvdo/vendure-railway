@@ -1,0 +1,7 @@
+{
+  "Collection": {
+    "home": "Home",
+    "collectionNotFound": "Collectie niet gevonden",
+    "browseCollectionAt": "Bekijk onze collectie {name} bij {siteName}"
+  }
+}

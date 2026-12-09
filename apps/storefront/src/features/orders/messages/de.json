@@ -1,0 +1,30 @@
+{
+  "OrderStatus": {
+    "AddingItems": "Artikel hinzufügen",
+    "ArrangingPayment": "Zahlung wird vorbereitet",
+    "PaymentAuthorized": "Zahlung autorisiert",
+    "PaymentSettled": "Zahlung abgeschlossen",
+    "PartiallyShipped": "Teilweise versendet",
+    "Shipped": "Versendet",
+    "PartiallyDelivered": "Teilweise zugestellt",
+    "Delivered": "Zugestellt",
+    "Cancelled": "Storniert"
+  },
+  "OrderConfirmation": {
+    "pageTitle": "Bestellbestätigung",
+    "orderConfirmed": "Bestellung bestätigt!",
+    "thankYou": "Vielen Dank für Ihre Bestellung. Ihre Bestellnummer lautet",
+    "emailConfirmation": "Wir senden Ihnen eine E-Mail mit Ihren Bestelldetails und Tracking-Informationen.",
+    "orderSummary": "Bestellübersicht",
+    "qty": "Menge: {quantity}",
+    "total": "Gesamt",
+    "shippingAddress": "Lieferadresse",
+    "continueShopping": "Weiter einkaufen",
+    "viewOrders": "Bestellungen ansehen",
+    "paymentProcessing": "Deine Zahlung wird verarbeitet",
+    "paymentProcessingHint": "Einen Moment, wir warten auf die Zahlungsbestätigung für Bestellung",
+    "paymentNotReceived": "Wir haben deine Zahlung noch nicht erhalten",
+    "paymentNotReceivedHint": "Wurde die Zahlung abgebrochen? Bitte versuche es erneut. Bestellung",
+    "backToCheckout": "Zurück zur Kasse"
+  }
+}

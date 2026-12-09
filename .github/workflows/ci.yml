@@ -1,0 +1,22 @@
+# CI van deze shop. De inhoud staat centraal in de template, zodat een CI-wijziging
+# meteen voor alle shops geldt: Bureauvdo/vendure-railway, .github/workflows/vendure-ci.yml,
+# branch ci-v1. Pas dit bestand niet per site aan.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: Bureauvdo/vendure-railway/.github/workflows/vendure-ci.yml@ci-v1
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write

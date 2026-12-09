@@ -1,0 +1,50 @@
+{
+  "Product": {
+    "inStock": "Op voorraad",
+    "outOfStock": "Niet op voorraad",
+    "addToCart": "In winkelwagen",
+    "addedToCart": "Toegevoegd aan winkelwagen",
+    "adding": "Toevoegen...",
+    "selectOptions": "Kies opties",
+    "addedToCartMessage": "Toegevoegd aan winkelwagen",
+    "addedToCartDescription": "{name} is toegevoegd aan je winkelwagen",
+    "errorTitle": "Fout",
+    "errorAddToCart": "Product toevoegen aan winkelwagen is mislukt",
+    "sku": "SKU: {sku}",
+    "from": "Vanaf",
+    "noImage": "Geen afbeelding",
+    "featuredProducts": "Uitgelichte producten",
+    "relatedProducts": "Gerelateerde producten",
+    "viewAllProducts": "Bekijk alle producten",
+    "notFound": "Product niet gevonden",
+    "home": "Home",
+    "noProductsFound": "Geen producten gevonden",
+    "shopProductAt": "Shop {name} bij {siteName}",
+    "productCount": "{count, plural, one {# product} other {# producten}}",
+    "trustBadges": {
+      "fastShipping": "Snelle verzending",
+      "freeReturns": "Gratis retourneren",
+      "secureCheckout": "Veilig afrekenen",
+      "guarantee": "30 dagen garantie"
+    },
+    "faq": {
+      "title": "Veelgestelde vragen",
+      "shipping": {
+        "question": "Wat zijn jullie verzendmethoden?",
+        "answer": "We bieden standaardverzending (5-7 werkdagen), expressverzending (2-3 werkdagen) en bezorging op de volgende dag voor geselecteerde gebieden. Gratis standaardverzending geldt bij bestellingen boven $50."
+      },
+      "returns": {
+        "question": "Wat is jullie retourbeleid?",
+        "answer": "Je kunt binnen 30 dagen na aankoop retourneren. Artikelen moeten ongebruikt zijn en in de originele verpakking zitten. Neem contact op met onze klantenservice om een retour te starten en een vooruitbetaald verzendlabel te ontvangen."
+      },
+      "tracking": {
+        "question": "Hoe kan ik mijn bestelling volgen?",
+        "answer": "Zodra je bestelling is verzonden, ontvang je een e-mail met een trackingnummer. Je kunt de status van je bestelling ook altijd bekijken door in te loggen op je account en je bestelgeschiedenis te openen."
+      },
+      "international": {
+        "question": "Verzenden jullie ook naar het buitenland?",
+        "answer": "Ja! We verzenden naar meer dan 50 landen wereldwijd. Internationale verzendkosten en levertijden verschillen per locatie. Je ziet de exacte kosten bij het afrekenen, voordat je je aankoop afrondt."
+      }
+    }
+  }
+}

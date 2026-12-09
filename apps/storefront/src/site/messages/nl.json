@@ -1,0 +1,23 @@
+{
+  "NotFound": {
+    "title": "Pagina niet gevonden",
+    "message": "De pagina die je zoekt bestaat niet, is verplaatst of is tijdelijk niet beschikbaar.",
+    "goHome": "Naar de homepage",
+    "browseProducts": "Bekijk producten",
+    "popularCollections": "Populaire collecties"
+  },
+  "Footer": {
+    "description": "Een moderne, headless webshop gebouwd met Vendure en Next.js. Snel, flexibel en klaar voor productie.",
+    "categories": "Categorieën",
+    "customer": "Klant",
+    "shopAll": "Alle producten",
+    "orders": "Bestellingen",
+    "account": "Account",
+    "vendure": "Vendure",
+    "github": "GitHub",
+    "documentation": "Documentatie",
+    "sourceCode": "Broncode",
+    "copyright": "Vendure Store. Alle rechten voorbehouden.",
+    "poweredBy": "Mogelijk gemaakt door"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "Common": {
+    "loading": "Laden...",
+    "sending": "Verzenden...",
+    "sku": "SKU",
+    "siteDescription": "Shop de beste producten bij {siteName}. Kwaliteitsproducten, scherpe prijzen en snelle levering."
+  },
+  "Errors": {
+    "fieldsRequired": "Alle velden zijn verplicht",
+    "passwordsMismatch": "De wachtwoorden komen niet overeen",
+    "unexpectedError": "Er is een onverwachte fout opgetreden. Probeer het opnieuw.",
+    "emailPasswordRequired": "E-mailadres en wachtwoord zijn verplicht",
+    "verifyEmailFirst": "Bevestig eerst je e-mailadres voordat je inlogt.",
+    "invalidCredentials": "Ongeldig e-mailadres of wachtwoord.",
+    "emailRequired": "E-mailadres is verplicht",
+    "firstLastNameRequired": "Voornaam en achternaam zijn verplicht",
+    "passwordEmailRequired": "Wachtwoord en nieuw e-mailadres zijn verplicht",
+    "invalidEmail": "Voer een geldig e-mailadres in",
+    "failedUpdateCustomer": "Klantgegevens bijwerken is mislukt",
+    "newPasswordMustDiffer": "Het nieuwe wachtwoord moet anders zijn dan je huidige wachtwoord",
+    "failedPasswordReset": "Wachtwoord opnieuw instellen aanvragen is mislukt",
+    "verificationTokenRequired": "Verificatietoken is verplicht",
+    "failedAddToCart": "Product toevoegen aan winkelwagen is mislukt"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "Cart": {
+    "title": "Winkelwagen",
+    "empty": "Je winkelwagen is leeg",
+    "emptyMessage": "Voeg producten toe aan je winkelwagen om te beginnen",
+    "continueShopping": "Verder winkelen",
+    "each": "per stuk",
+    "orderSummary": "Besteloverzicht",
+    "subtotal": "Subtotaal",
+    "shipping": "Verzending",
+    "calculatedAtCheckout": "Berekend bij het afrekenen",
+    "total": "Totaal",
+    "proceedToCheckout": "Naar afrekenen",
+    "secureCheckout": "Veilig afrekenen",
+    "promotionCode": "Actiecode",
+    "enterDiscountCode": "Voer hieronder je kortingscode in",
+    "remove": "Verwijderen",
+    "enterCode": "Voer code in",
+    "apply": "Toepassen",
+    "sku": "SKU: {sku}"
+  }
+}
