@@ -1,3 +1,4 @@
+// Draait in het build-script zelf (geen prebuild: .npmrc heeft ignore-scripts=true).
 // Next.js prerendert met echte data uit Vendure, dus de build heeft een draaiende shop-API nodig.
 // Op Railway bouwt de storefront van een nieuwe shop tegelijk met de eerste vendure-deploy: wacht max. 10 min.
 const url = process.env.VENDURE_SHOP_API_URL || process.env.NEXT_PUBLIC_VENDURE_SHOP_API_URL;
