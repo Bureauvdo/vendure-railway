@@ -4,8 +4,7 @@
   "private": true,
   "scripts": {
     "dev": " next dev --port 3001",
-    "prebuild": "node scripts/wait-for-api.mjs",
-    "build": "next build",
+    "build": "node scripts/wait-for-api.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "check-types": "next typegen && tsc --noEmit",
