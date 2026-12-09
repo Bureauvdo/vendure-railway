@@ -49,7 +49,8 @@ export default defineRailway(() => {
         env: {
             NODE_ENV: 'production',
             PORT: '3000',
-            VENDURE_SHOP_API_URL: 'http://${{vendure.RAILWAY_PRIVATE_DOMAIN}}:${{vendure.PORT}}/shop-api',
+            // publiek, niet het private netwerk: dat bestaat niet tijdens de build (Next.js prerendert met data)
+            VENDURE_SHOP_API_URL: 'https://${{vendure.RAILWAY_PUBLIC_DOMAIN}}/shop-api',
             NEXT_PUBLIC_SITE_URL: 'https://${{storefront.RAILWAY_PUBLIC_DOMAIN}}',
             VENDURE_CHANNEL_TOKEN: '__default_channel__',
             REVALIDATION_SECRET: preserve(),
