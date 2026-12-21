@@ -12,7 +12,7 @@
     "predeploy": "bvdo-vendure migrate && bvdo-vendure init"
   },
   "dependencies": {
-    "@bvdo/vendure-core": "0.1.0"
+    "@bvdo/vendure-core": "0.1.2"
   },
   "devDependencies": {
     "concurrently": "10.1.0",
