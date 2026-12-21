@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "concurrently": "10.1.0",
-    "tsx": "4.23.15",
+    "tsx": "4.23.16",
     "typescript": "5.9.3"
   }
 }
