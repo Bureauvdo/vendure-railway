@@ -17,5 +17,16 @@
   "devDependencies": {
     "concurrently": "10.1.0",
     "railway": "3.26.0"
+  },
+  "overrides": {
+    "ws": "^8.23.0",
+    "es-toolkit": "^1.53.1",
+    "nodemailer": "^10.1.4",
+    "tar": "^8.1.8",
+    "re2": "^1.26.1",
+    "csv-parse": "^7.0.2",
+    "graphql-scalars": "^2.0.1",
+    "parse5": "^8.1.1",
+    "css-what": "^8.1.0"
   }
 }

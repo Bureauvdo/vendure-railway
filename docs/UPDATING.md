@@ -53,3 +53,15 @@ Commit in `Bureauvdo/vendure-railway`, dan vanuit fleet:
 
 CI-wijzigingen: in `.github/workflows/vendure-ci.yml`, via een PR naar main en daarna
 `ci-v1` fast-forwarden. Geldt dan direct voor alle shops.
+
+## 4. Beveiligingsupdates via `overrides`
+
+Vendure vraagt soms nog een versie met een bekende kwetsbaarheid. Dan dwingt `overrides` in de root-`package.json`
+de gepatchte versie af. Bij elke Vendure-update: haal een regel weg zodra Vendure zelf de goede versie vraagt.
+
+- **`domutils` staat er bewust niet in.** Met versie 4 crasht de mailgenerator (`adapter.isTag is not a function`)
+  en komt er geen enkele klantmail meer aan. De CI ziet dat niet, want die verstuurt geen mail.
+- Test een nieuwe override dus altijd met een echte mail: zet `SMTP_HOST` op een lokale mailcatcher en registreer
+  een klant.
+- Pas je een regel aan, draai dan `npx npm@11 update <pakket> --package-lock-only`. Alleen `npm install` laat
+  de oude versie in de lockfile staan.
